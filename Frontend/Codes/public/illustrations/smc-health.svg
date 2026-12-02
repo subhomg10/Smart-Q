@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="HEALTH service illustration">
+<rect width="800" height="480" fill="#E3EBE2"/>
+<path d="M0 375 Q170 315 330 370 T800 350 V480 H0Z" fill="#2C634D" opacity=".10"/>
+<circle cx="666" cy="98" r="73" fill="#C17A64" opacity=".18"/>
+<g fill="none" stroke="#2C634D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M250 355h300V185l-150-82-150 82z"/><path d="M365 196h70v54h54v70h-54v54h-70v-54h-54v-70h54z" fill="#C17A64" stroke="none"/><path d="M285 355v-55h58v55M457 355v-55h58v55"/></g>
+<path d="M0 410H800" stroke="#2C634D" opacity=".18" stroke-width="2"/>
+<text x="42" y="438" fill="#2C634D" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">HEALTH / SMART-Q</text>
+</svg>

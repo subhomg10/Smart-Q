@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="WATER service illustration">
+<rect width="800" height="480" fill="#DDE8E2"/>
+<path d="M0 375 Q170 315 330 370 T800 350 V480 H0Z" fill="#285C61" opacity=".10"/>
+<circle cx="666" cy="98" r="73" fill="#6D9E9B" opacity=".18"/>
+<g fill="none" stroke="#285C61" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M400 108C350 185 295 241 295 292a105 105 0 0 0 210 0c0-51-55-107-105-184Z"/><path d="M350 300q50 50 100 0M365 245q35 22 70 0"/></g>
+<path d="M0 410H800" stroke="#285C61" opacity=".18" stroke-width="2"/>
+<text x="42" y="438" fill="#285C61" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">WATER / SMART-Q</text>
+</svg>

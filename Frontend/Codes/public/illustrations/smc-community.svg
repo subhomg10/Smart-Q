@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="COMMUNITY service illustration">
+<rect width="800" height="480" fill="#EEE6D6"/>
+<path d="M0 375 Q170 315 330 370 T800 350 V480 H0Z" fill="#5D6850" opacity=".10"/>
+<circle cx="666" cy="98" r="73" fill="#BA8D55" opacity=".18"/>
+<g fill="none" stroke="#5D6850" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="330" cy="216" r="55"/><circle cx="470" cy="216" r="55"/><path d="M224 350c5-61 44-92 106-92s101 31 106 92M364 350c5-61 44-92 106-92s101 31 106 92"/></g>
+<path d="M0 410H800" stroke="#5D6850" opacity=".18" stroke-width="2"/>
+<text x="42" y="438" fill="#5D6850" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">COMMUNITY / SMART-Q</text>
+</svg>

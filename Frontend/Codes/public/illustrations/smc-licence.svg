@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="LICENCE service illustration">
+<rect width="800" height="480" fill="#E7DED0"/>
+<path d="M0 375 Q170 315 330 370 T800 350 V480 H0Z" fill="#235844" opacity=".10"/>
+<circle cx="666" cy="98" r="73" fill="#A75E45" opacity=".18"/>
+<g fill="none" stroke="#235844" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M294 145h212l54 55v166H294z"/><path d="M506 145v58h54M337 236h178M337 274h178M337 312h120"/><path d="M458 338l31 18 49-68" stroke="#A75E45"/></g>
+<path d="M0 410H800" stroke="#235844" opacity=".18" stroke-width="2"/>
+<text x="42" y="438" fill="#235844" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">LICENCE / SMART-Q</text>
+</svg>

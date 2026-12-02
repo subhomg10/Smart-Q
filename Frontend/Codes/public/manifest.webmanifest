@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "SMART-Q — Siliguri Municipal Corporation",
+  "short_name": "SMART-Q",
+  "description": "Track your municipal service queue and receive turn updates.",
+  "start_url": "/citizen/my-queues",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E8EBE4",
+  "theme_color": "#E8EBE4",
+  "icons": [
+    { "src": "/smart-q-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/smart-q-favicon.png", "sizes": "64x64", "type": "image/png", "purpose": "any" }
+  ]
+}

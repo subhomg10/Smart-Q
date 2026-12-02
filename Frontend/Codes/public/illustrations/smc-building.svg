@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="BUILDING service illustration">
+<rect width="800" height="480" fill="#E9E3D7"/>
+<path d="M0 375 Q170 315 330 370 T800 350 V480 H0Z" fill="#42594C" opacity=".10"/>
+<circle cx="666" cy="98" r="73" fill="#B47B55" opacity=".18"/>
+<g fill="none" stroke="#42594C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M225 356h350M270 356V200l130-75 130 75v156M319 356v-85h70v85M430 270h48v45h-48M325 216h150M385 125V87h30v38"/><path d="m535 170 82 54v132h-82"/></g>
+<path d="M0 410H800" stroke="#42594C" opacity=".18" stroke-width="2"/>
+<text x="42" y="438" fill="#42594C" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">BUILDING / SMART-Q</text>
+</svg>

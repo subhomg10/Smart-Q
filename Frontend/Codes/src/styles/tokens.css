@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* SMART-Q civic design system — derived from the selected E8EBE4 palette. */
+:root {
+  color-scheme: light;
+  --ink: #262a28;
+  --ink-soft: #4b514c;
+  --muted: #70766f;
+  --brand-950: #3c3d55;
+  --brand-900: #4d4e69;
+  --brand-800: #66688a;
+  --brand-700: #8182ad;
+  --brand-600: #999ac6;
+  --brand-100: #dcddec;
+  --brand-50: #f0f0f7;
+  --paper: #e8ebe4;
+  --paper-deep: #d2d5dd;
+  --surface: #fbfcf9;
+  --surface-soft: #f2f4ef;
+  --line: #d2d5dd;
+  --line-strong: #b8bacf;
+  --clay: #798071;
+  --clay-soft: #edf0e9;
+  --amber: #8b7350;
+  --amber-soft: #f3f0ea;
+  --red: #a34444;
+  --red-soft: #f8eeee;
+  --blue: #7779a6;
+  --blue-soft: #efeff7;
+  --font-family: "DM Sans", "Noto Sans Bengali", "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --radius-sm: 0.45rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.35rem;
+  --shadow-soft: 0 1px 2px rgb(38 42 40 / 4%), 0 8px 24px rgb(38 42 40 / 5%);
+  --shadow-card: 0 3px 7px rgb(38 42 40 / 4%), 0 16px 36px rgb(38 42 40 / 6%);
+  --shadow-float: 0 18px 55px rgb(38 42 40 / 12%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #eef0ea;
+  --ink-soft: #d1d4cc;
+  --muted: #a4aa9f;
+  --brand-950: #e7e7f4;
+  --brand-900: #d4d5ed;
+  --brand-800: #b8bacf;
+  --brand-700: #a5a6cb;
+  --brand-600: #999ac6;
+  --brand-100: #3b3d54;
+  --brand-50: #2c2e40;
+  --paper: #1c211e;
+  --paper-deep: #252b28;
+  --surface: #252b28;
+  --surface-soft: #2b322e;
+  --line: #454c47;
+  --line-strong: #666d67;
+  --clay: #a1a995;
+  --clay-soft: #30382f;
+  --blue: #b8bacf;
+  --blue-soft: #333548;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 18%), 0 8px 24px rgb(0 0 0 / 18%);
+  --shadow-card: 0 3px 7px rgb(0 0 0 / 18%), 0 16px 36px rgb(0 0 0 / 22%);
+  --shadow-float: 0 18px 55px rgb(0 0 0 / 36%);
+}

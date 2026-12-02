@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="CLEAN CITY service illustration">
+<rect width="800" height="480" fill="#E6E9DD"/>
+<path d="M0 375 Q170 315 330 370 T800 350 V480 H0Z" fill="#42654C" opacity=".10"/>
+<circle cx="666" cy="98" r="73" fill="#9A9D69" opacity=".18"/>
+<g fill="none" stroke="#42654C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M400 100c-66 63-112 138-92 205 18 60 70 89 123 68 57-22 77-79 54-137-15-38-46-84-85-136Z"/><path d="M399 181c-13 65-6 120 44 169M397 230c-34-5-61-1-85 17M410 277c31-20 58-26 89-17"/></g>
+<path d="M0 410H800" stroke="#42654C" opacity=".18" stroke-width="2"/>
+<text x="42" y="438" fill="#42654C" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">CLEAN CITY / SMART-Q</text>
+</svg>

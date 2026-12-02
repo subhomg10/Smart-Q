@@ -1,0 +1,855 @@
+/* SMART-Q SMC service catalogue — frontend domain data.
+   Source: official SMC website pages listed in Section 18 of the master prompt.
+   Every department/service carries sourceUrl(s) and a verification date.
+   Queueability classification follows Section 3.1 of the master prompt.
+   This is frontend catalogue data only — not a proposal to change Subhom's Pydantic models. Physical service routing is source-led but must be confirmed by SMC; every queueEnabled flag is a proposed demonstration queue, not proof that a live token counter currently exists. */
+
+import type {
+  SMCDepartment,
+  SMCCitizenService,
+  DepartmentVisibility,
+  SMCOfficeLocation,
+} from '@/types/domain';
+
+const VERIFIED_AT = '2026-11-22';
+
+/* ---------- locations (offices / boroughs) ---------- */
+
+export const demoLocations: SMCOfficeLocation[] = [
+  {
+    id: 'head-office',
+    slug: 'head-office',
+    name: 'SMC Head Office',
+    type: 'HEAD_OFFICE',
+    wards: undefined,
+    sourceUrls: ['https://www.siligurismc.in/'],
+  },
+];
+
+/* ---------- service builder helpers ---------- */
+
+function svc(
+  id: string,
+  opts: Partial<SMCCitizenService> & {
+    locationIds: string[];
+  },
+): SMCCitizenService {
+  return {
+    id,
+    slug: id,
+    departmentId: '', // filled by assemble
+    name: '',
+    description: '',
+    mode: 'QUEUE',
+    queueEnabled: false,
+    apiServiceRef: undefined,
+    requiredDocuments: undefined,
+    guidanceNote: undefined,
+    sourceUrls: [],
+    isDemoConfiguration: false,
+    ...opts,
+  } as SMCCitizenService;
+}
+
+/* ---------- departments ---------- */
+
+function dept(
+  id: string,
+  slug: string,
+  name: string,
+  shortDescription: string,
+  visibility: DepartmentVisibility,
+  sourceUrls: string[],
+  citizenServices: SMCCitizenService[],
+): SMCDepartment {
+  return {
+    id,
+    slug,
+    name,
+    shortDescription,
+    visibility,
+    sourceUrls,
+    sourceVerifiedAt: VERIFIED_AT,
+    citizenServices: citizenServices.map((s) => ({ ...s, departmentId: id })),
+  };
+}
+
+const sourceDepartments: SMCDepartment[] = [
+    /* A. Birth & Death Registration — QUEUE_ENABLED */
+    dept(
+      'birth-death-registration',
+      'birth-death-registration',
+      'Birth & Death Registration',
+      'Birth and death registration, stillbirth registration, issue of birth and death certificates, search of birth/death records, correction of certificate details, and certificate verification on request from another office. Represents in-person help / document assistance / record-related counter visits.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/birth--death-registration.php'],
+      [
+        svc('birth-certificate', {
+          name: 'Birth Certificate Issue Assistance',
+          slug: 'birth-certificate',
+          description: 'In-person assistance with birth registration and certificate-related enquiries at the SMC Head Office. Many registration actions are also handled through the applicable online/state workflow.',
+          guidanceNote: 'This service is routed to SMC Head Office in the current catalogue. Confirm current appointment and record-routing rules with SMC before activation.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'birth-certificate',
+          sourceUrls: ['https://www.siligurismc.in/birth--death-registration.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('death-certificate', {
+          name: 'Death Certificate Issue Assistance',
+          slug: 'death-certificate',
+          description: 'In-person assistance with death registration and certificate-related enquiries at the SMC Head Office. Many registration actions are also handled through the applicable online/state workflow.',
+          guidanceNote: 'This service is routed to SMC Head Office in the current catalogue. Confirm current appointment and record-routing rules with SMC before activation.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'death-certificate',
+          sourceUrls: ['https://www.siligurismc.in/birth--death-registration.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('birth-death-record-search', {
+          name: 'Birth / Death Record Search',
+          slug: 'birth-death-record-search',
+          description: 'Assistance searching SMC birth and death records.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'birth-death-record-search',
+          sourceUrls: ['https://www.siligurismc.in/birth--death-registration.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('certificate-correction', {
+          name: 'Certificate Detail Correction',
+          slug: 'certificate-correction',
+          description: 'Assistance requesting correction of birth or death certificate details.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'certificate-correction',
+          sourceUrls: ['https://www.siligurismc.in/birth--death-registration.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* B. Tax Department — QUEUE_ENABLED */
+    dept(
+      'tax-department',
+      'tax-department',
+      'Tax Department',
+      'Property tax collection administration, including current demand, arrear demand, current/arrear collection and outstanding property-tax enquiries.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/tax-department.php'],
+      [
+        svc('property-tax', {
+          name: 'Property Tax Demand & Arrears Enquiry',
+          slug: 'property-tax',
+          description: 'Enquiry and assistance for current property-tax demand, arrears, and outstanding balances.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office', 'borough-i', 'borough-ii', 'borough-iii', 'borough-iv'],
+          apiServiceRef: 'property-tax',
+          sourceUrls: ['https://www.siligurismc.in/tax-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('holding-tax-record', {
+          name: 'Holding / Property-Tax Record Assistance',
+          slug: 'holding-tax-record',
+          description: 'Assistance locating and understanding holding and property-tax records.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office', 'borough-i', 'borough-ii', 'borough-iii', 'borough-iv'],
+          apiServiceRef: 'holding-tax-record',
+          sourceUrls: ['https://www.siligurismc.in/tax-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('property-tax-payment-guidance', {
+          name: 'Property Tax Payment Guidance',
+          slug: 'property-tax-payment-guidance',
+          description: 'Guidance on property-tax payment channels. Cash receipt/payment is handled by the Cash Department / borough cash sections.',
+          mode: 'ONLINE_GUIDANCE',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'property-tax-payment-guidance',
+          sourceUrls: ['https://www.siligurismc.in/tax-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* C. Assessment and Mutation — QUEUE_ENABLED */
+    dept(
+      'assessment-and-mutation',
+      'assessment-and-mutation',
+      'Assessment and Mutation',
+      'Holding mutation, new holding generation, assessment and reassessment of holdings, corrections and omitted-holding related assistance. Available through both online and offline modes.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/assessment-and-mutation.php'],
+      [
+        svc('holding-mutation', {
+          name: 'Holding Mutation Assistance',
+          slug: 'holding-mutation',
+          description: 'Counter assistance for holding mutation (transfer of holding title).',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'holding-mutation',
+          sourceUrls: ['https://www.siligurismc.in/assessment-and-mutation.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('new-holding', {
+          name: 'New Holding Application Assistance',
+          slug: 'new-holding',
+          description: 'Counter assistance for new holding generation applications.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'new-holding',
+          sourceUrls: ['https://www.siligurismc.in/assessment-and-mutation.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('property-assessment', {
+          name: 'Property Assessment / Reassessment Enquiry',
+          slug: 'property-assessment',
+          description: 'Enquiry on property assessment and reassessment of holdings.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'property-assessment',
+          sourceUrls: ['https://www.siligurismc.in/assessment-and-mutation.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('holding-record-correction', {
+          name: 'Holding Record Correction',
+          slug: 'holding-record-correction',
+          description: 'Assistance with corrections and omitted-holding related matters.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'holding-record-correction',
+          sourceUrls: ['https://www.siligurismc.in/assessment-and-mutation.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* D. Trade License — QUEUE_ENABLED */
+    dept(
+      'trade-license',
+      'trade-license',
+      'Trade License',
+      'Issue and renewal of Certificate of Enlistment (Trade License), parking and advertisement licence-related work, and cycle-rickshaw / cycle-rickshaw-van related licence work.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/trade-license.php'],
+      [
+        svc('trade-license-new', {
+          name: 'New Trade Licence / Certificate of Enlistment',
+          slug: 'trade-license-new',
+          description: 'Assistance with new trade licence and Certificate of Enlistment applications through the SMC Trade License function.',
+          guidanceNote: 'Borough V publishes trade-licence enquiry information, but issuance and renewal routing is not confirmed for every borough. Until borough-level routing is verified, this service is listed at Head Office only.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'trade-license-new',
+          sourceUrls: ['https://www.siligurismc.in/trade-license.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('trade-license-renewal', {
+          name: 'Trade Licence Renewal',
+          slug: 'trade-license-renewal',
+          description: 'Assistance with trade licence / Certificate of Enlistment renewal through the SMC Trade License function.',
+          guidanceNote: 'Borough V publishes trade-licence enquiry information, but issuance and renewal routing is not confirmed for every borough. Until borough-level routing is verified, this service is listed at Head Office only.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'trade-license-renewal',
+          sourceUrls: ['https://www.siligurismc.in/trade-license.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('trade-license-borough-enquiry', {
+          name: 'Trade Licence Enquiry (Borough V)',
+          slug: 'trade-license-borough-enquiry',
+          description: 'Information and enquiry point listed under the Borough V Conservancy Section. This is not represented as a trade-licence issuance or renewal counter.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['borough-v'],
+          apiServiceRef: 'trade-license-borough-enquiry',
+          sourceUrls: ['https://www.siligurismc.in/trade-license.php', 'https://www.siligurismc.in/borough---v.php'],
+          isDemoConfiguration: false,
+        }),
+        svc('parking-advertisement-licence', {
+          name: 'Parking or Advertisement Licence Enquiry',
+          slug: 'parking-advertisement-licence',
+          description: 'Enquiry on parking and advertisement licence-related work.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'parking-advertisement-licence',
+          sourceUrls: ['https://www.siligurismc.in/trade-license.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('cycle-rickshaw-licence', {
+          name: 'Cycle-Rickshaw / Cycle-Rickshaw-Van Licence Enquiry',
+          slug: 'cycle-rickshaw-licence',
+          description: 'Enquiry on cycle-rickshaw and cycle-rickshaw-van related licence work.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'cycle-rickshaw-licence',
+          sourceUrls: ['https://www.siligurismc.in/trade-license.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* E. General Department — QUEUE_ENABLED, certificate eligibility caveat */
+    dept(
+      'general-department',
+      'general-department',
+      'General Department',
+      'General administrative matters and the issue of residential, income and no-objection certificates, along with official letters, orders, notifications and custodianship of case files/land deeds.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/general-department.php'],
+      [
+        svc('residential-certificate', {
+          name: 'Residential Certificate Enquiry',
+          slug: 'residential-certificate',
+          description: 'Enquiry and application assistance for residential certificates. Eligibility is subject to current SMC rules and authorised officer approval.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'residential-certificate',
+          sourceUrls: ['https://www.siligurismc.in/general-department.php'],
+          isDemoConfiguration: true,
+          guidanceNote: 'Certificate issuance is subject to current SMC rules and approval by authorised Gazetted Group-A officers.',
+        }),
+        svc('income-certificate', {
+          name: 'Income Certificate Enquiry',
+          slug: 'income-certificate',
+          description: 'Enquiry and application assistance for income certificates. Eligibility is subject to current SMC rules and authorised officer approval.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'income-certificate',
+          sourceUrls: ['https://www.siligurismc.in/general-department.php'],
+          isDemoConfiguration: true,
+          guidanceNote: 'Certificate issuance is subject to current SMC rules and approval by authorised Gazetted Group-A officers.',
+        }),
+        svc('no-objection-certificate', {
+          name: 'No-Objection Certificate Enquiry',
+          slug: 'no-objection-certificate',
+          description: 'Enquiry and application assistance for no-objection certificates.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'no-objection-certificate',
+          sourceUrls: ['https://www.siligurismc.in/general-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('general-correspondence', {
+          name: 'General Correspondence / Application Receipt',
+          slug: 'general-correspondence',
+          description: 'Enquiry on general correspondence, official letters, orders and application receipt.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'general-correspondence',
+          sourceUrls: ['https://www.siligurismc.in/general-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* F. Building Department — QUEUE_ENABLED */
+    dept(
+      'building-department',
+      'building-department',
+      'Building Department',
+      'Approval of building sites, sanction of building plans, permission to construct or reconstruct buildings, and building-related guidance and submission routing through Borough Offices for certain plan classes.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/building-department.php'],
+      [
+        svc('site-approval', {
+          name: 'Site Approval Enquiry',
+          slug: 'site-approval',
+          description: 'Enquiry on approval of building sites.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office', 'borough-i', 'borough-ii', 'borough-iii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'site-approval',
+          sourceUrls: ['https://www.siligurismc.in/building-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('building-plan-sanction', {
+          name: 'Building Plan Sanction Assistance',
+          slug: 'building-plan-sanction',
+          description: 'Assistance with building plan sanction and submission routing for the relevant building category.',
+          guidanceNote: 'SMC guidance routes eligible smaller residential site plans (up to parking plus three storeys and up to five tenements) through the respective Borough Office. Larger residential buildings, commercial buildings and mixed-use buildings are routed to the Building Cell at Head Office. Confirm current criteria before use.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office', 'borough-i', 'borough-ii', 'borough-iii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'building-plan-sanction',
+          sourceUrls: ['https://www.siligurismc.in/building-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('construction-permission', {
+          name: 'Construction / Reconstruction Permission Enquiry',
+          slug: 'construction-permission',
+          description: 'Enquiry on permission to construct or reconstruct buildings.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'construction-permission',
+          sourceUrls: ['https://www.siligurismc.in/building-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('occupancy-certificate', {
+          name: 'Occupancy Certificate Application Guidance',
+          slug: 'occupancy-certificate',
+          description: 'Guidance on Occupancy Certificate applications (online via SWS-OBPAS as per SMC notice).',
+          mode: 'ONLINE_GUIDANCE',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'occupancy-certificate',
+          sourceUrls: ['https://www.siligurismc.in/building-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* G. Public Works Department (PWD) — QUEUE_ENABLED, borough-scoped */
+    dept(
+      'public-works-department',
+      'public-works-department',
+      'Public Works Department (PWD)',
+      'Public complaint intake and work relating to roads, drains, estimates, public works and building-plan enquiries, typically handled through Borough Offices.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/public-works-department-pwd.php'],
+      [
+        svc('road-repair', {
+          name: 'Road Repair / Public-Works Complaint Enquiry',
+          slug: 'road-repair',
+          description: 'Complaint intake and enquiry for road repair and public works. A complaint is a request for municipal follow-up, not an instant repair booking.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['borough-i', 'borough-ii', 'borough-iii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'road-repair',
+          sourceUrls: ['https://www.siligurismc.in/public-works-department-pwd.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('drainage', {
+          name: 'Drainage / Drain-Maintenance Complaint Enquiry',
+          slug: 'drainage',
+          description: 'Complaint intake and enquiry for drainage and drain maintenance.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['borough-i', 'borough-ii', 'borough-iii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'drainage',
+          sourceUrls: ['https://www.siligurismc.in/public-works-department-pwd.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('public-works-estimate', {
+          name: 'Public-Works Estimate / Work-Status Enquiry',
+          slug: 'public-works-estimate',
+          description: 'Enquiry on public-works estimates and work status.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'public-works-estimate',
+          sourceUrls: ['https://www.siligurismc.in/public-works-department-pwd.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* H. Electricity Department / Borough Light Section — QUEUE_ENABLED, location-dependent */
+    dept(
+      'electricity-department',
+      'electricity-department',
+      'Electricity Department',
+      'Maintenance and development of street lights within the SMC area; Borough-I and Borough-II pages also refer to street-light maintenance and complaint intake.',
+      'LOCATION_DEPENDENT',
+      ['https://www.siligurismc.in/electricity-department.php'],
+      [
+        svc('street-light-fault', {
+          name: 'Street-Light Fault Complaint',
+          slug: 'street-light-fault',
+          description: 'Complaint intake for street-light faults within the SMC area.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['borough-i', 'borough-ii', 'borough-iii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'street-light-fault',
+          sourceUrls: ['https://www.siligurismc.in/electricity-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('street-light-maintenance', {
+          name: 'Street-Light Maintenance Request',
+          slug: 'street-light-maintenance',
+          description: 'Request assistance for street-light maintenance.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['borough-i', 'borough-ii', 'borough-iii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'street-light-maintenance',
+          sourceUrls: ['https://www.siligurismc.in/electricity-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* I. Water Supply Department / Borough Water Section — QUEUE_ENABLED, location-dependent */
+    dept(
+      'water-supply-department',
+      'water-supply-department',
+      'Water Supply Department',
+      'Registration/application for domestic and commercial water connections, water-supply service information, and borough-level water-service charge collection/assistance. PHED is the executing agency for water-treatment operations/maintenance; the SMC Water Supply Department handles service connections and day-to-day service oversight.',
+      'LOCATION_DEPENDENT',
+      ['https://www.siligurismc.in/water-supply-department.php'],
+      [
+        svc('water-connection-domestic', {
+          name: 'New Domestic Water-Connection Assistance',
+          slug: 'water-connection-domestic',
+          description: 'Assistance with new domestic water-connection application forms at the listed SMC offices.',
+          guidanceNote: 'The current SMC Water Supply page lists Head Office and Borough Offices I, II, IV and V for application-form availability; Borough III is not listed. Fee/deposit payment may use the designated bank channels, not the queue counter.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office', 'borough-i', 'borough-ii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'water-connection-domestic',
+          sourceUrls: ['https://www.siligurismc.in/water-supply-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('water-connection-commercial', {
+          name: 'Commercial Water-Connection Assistance',
+          slug: 'water-connection-commercial',
+          description: 'Assistance with commercial water-connection application forms at the listed SMC offices.',
+          guidanceNote: 'The current SMC Water Supply page lists Head Office and Borough Offices I, II, IV and V for application-form availability; Borough III is not listed. Fee/deposit payment may use the designated bank channels, not the queue counter.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office', 'borough-i', 'borough-ii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'water-connection-commercial',
+          sourceUrls: ['https://www.siligurismc.in/water-supply-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('water-service-charge', {
+          name: 'Water Connection / Service-Charge Enquiry',
+          slug: 'water-service-charge',
+          description: 'Enquiry on water connection and borough-level water-service charges.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['head-office', 'borough-i', 'borough-ii', 'borough-iii', 'borough-iv'],
+          apiServiceRef: 'water-service-charge',
+          sourceUrls: ['https://www.siligurismc.in/water-supply-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* J. Public Health & Hospitals — LOCATION_DEPENDENT */
+    dept(
+      'public-health-hospitals',
+      'public-health-hospitals',
+      'Public Health & Hospitals',
+      'Public health programmes including regular immunisation and Pulse Polio activities, ward-wise health check-up programmes, and maternity-home/OPD services at Matrisadan (Dabgram) and Srinivas Seva Sadan (Desbandhupara, Ward 30).',
+      'LOCATION_DEPENDENT',
+      ['https://www.siligurismc.in/public-health--hospitals.php'],
+      [
+        svc('matrisadan-opd', {
+          name: 'Matrisadan (Dabgram) — OPD / General Care',
+          slug: 'matrisadan-opd',
+          description: 'Facility-specific queue for general patient and maternity care at Matrisadan, Dabgram. Queue availability and OPD timings must be confirmed with SMC before activation.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['matrisadan-dabgram'],
+          apiServiceRef: 'matrisadan-opd',
+          sourceUrls: ['https://www.siligurismc.in/public-health--hospitals.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('srinivas-seva-sadan-opd', {
+          name: 'Srinivas Seva Sadan — General & Specialist OPD',
+          slug: 'srinivas-seva-sadan-opd',
+          description: 'Facility-specific queue for general and specialist OPD services at Srinivas Seva Sadan Health Centre, Desbandhupara, Ward 30.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['srinivas-seva-sadan'],
+          apiServiceRef: 'srinivas-seva-sadan-opd',
+          sourceUrls: ['https://www.siligurismc.in/public-health--hospitals.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* K. U.P.E. Department — QUEUE_ENABLED */
+    dept(
+      'upe-department',
+      'upe-department',
+      'U.P.E. Department',
+      'Work/projects relating to National Social Assistance Programme, old-age, widow and disability pension support, Rupashree, relief, Open Defecation Free (ODF) work and National Urban Livelihoods Mission (NULM).',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/upe-department.php'],
+      [
+        svc('pension-enquiry', {
+          name: 'Pension Scheme Enquiry / Assistance',
+          slug: 'pension-enquiry',
+          description: 'Enquiry and assistance for old-age, widow and disability pension support.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'pension-enquiry',
+          sourceUrls: ['https://www.siligurismc.in/upe-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('social-assistance', {
+          name: 'Social Assistance Application Guidance',
+          slug: 'social-assistance',
+          description: 'Guidance on National Social Assistance Programme and relief-related enquiries.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'social-assistance',
+          sourceUrls: ['https://www.siligurismc.in/upe-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('rupashree-enquiry', {
+          name: 'Rupashree Scheme Enquiry',
+          slug: 'rupashree-enquiry',
+          description: 'Enquiry on the Rupashree scheme.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'rupashree-enquiry',
+          sourceUrls: ['https://www.siligurismc.in/upe-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* L. Conservancy & Environment — QUEUE_ENABLED, often borough-scoped */
+    dept(
+      'conservancy-environment',
+      'conservancy-environment',
+      'Conservancy & Environment',
+      'City cleanliness and conservancy work, Solid Waste Management, cesspool service in borough-level pages, vector-borne disease awareness and prevention, plastic-bag restriction and environmental awareness, and water-body and heritage-conservation related work.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/conservancy-environment.php'],
+      [
+        svc('solid-waste', {
+          name: 'Solid-Waste / Cleanliness Complaint Enquiry',
+          slug: 'solid-waste',
+          description: 'Complaint enquiry for solid-waste management and city cleanliness.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['borough-i', 'borough-ii', 'borough-iii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'solid-waste',
+          sourceUrls: ['https://www.siligurismc.in/conservancy-environment.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('cesspool-service', {
+          name: 'Cesspool Service Request Assistance',
+          slug: 'cesspool-service',
+          description: 'Assistance with cesspool service requests at borough-level offices. Queue availability and field-service scheduling require confirmation with SMC before activation.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['borough-i', 'borough-ii', 'borough-iii', 'borough-iv', 'borough-v'],
+          apiServiceRef: 'cesspool-service',
+          sourceUrls: ['https://www.siligurismc.in/conservancy-environment.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* M. Market Department — QUEUE_ENABLED */
+    dept(
+      'market-department',
+      'market-department',
+      'Market Department',
+      'Collection of market rent, conservancy tax and service tax at named municipal markets, and mutation of stalls.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/market-department.php'],
+      [
+        svc('market-rent', {
+          name: 'Market Rent Enquiry / Payment Assistance',
+          slug: 'market-rent',
+          description: 'Enquiry and payment assistance for market rent at municipal markets.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'market-rent',
+          sourceUrls: ['https://www.siligurismc.in/market-department.php'],
+          isDemoConfiguration: true,
+        }),
+        svc('stall-mutation', {
+          name: 'Stall Mutation Enquiry',
+          slug: 'stall-mutation',
+          description: 'Enquiry on mutation of stalls at municipal markets.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'stall-mutation',
+          sourceUrls: ['https://www.siligurismc.in/market-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* N. Cash Department — QUEUE_ENABLED */
+    dept(
+      'cash-department',
+      'cash-department',
+      'Cash Department',
+      'Cash receipts/payments relating to plan fees, mutation fees, parking fees, property tax, licence fees, tender-issuing fees, guest-house booking fees, toll tax and various project payments. Kept separate from Tax, Assessment, Trade License and Building departments.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/cash-department.php'],
+      [
+        svc('fee-payment', {
+          name: 'Municipal Fee Payment Counter Assistance',
+          slug: 'fee-payment',
+          description: 'Counter assistance for municipal fee payments including plan fees, mutation fees, parking fees, licence fees and project payments.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'fee-payment',
+          sourceUrls: ['https://www.siligurismc.in/cash-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* O. Guesthouse Booking Cell — QUEUE_ENABLED or INFORMATION_ONLY */
+    dept(
+      'guesthouse-booking-cell',
+      'guesthouse-booking-cell',
+      'Guesthouse Booking Cell',
+      'SMC guesthouse booking. This service provides booking assistance and enquiries only where an approved counter is available; it does not confirm room availability or a booking.',
+      'QUEUE_ENABLED',
+      ['https://www.siligurismc.in/'],
+      [
+        svc('guesthouse-booking', {
+          name: 'Guesthouse Booking Enquiry',
+          slug: 'guesthouse-booking',
+          description: 'Booking assistance and enquiries for SMC guesthouses. Queue access does not confirm room availability or a booking.',
+          mode: 'QUEUE',
+          queueEnabled: true,
+          locationIds: ['head-office'],
+          apiServiceRef: 'guesthouse-booking',
+          sourceUrls: ['https://www.siligurismc.in/'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* P. IT Department — INFORMATION_ONLY / optional assistance queue */
+    dept(
+      'it-department',
+      'it-department',
+      'IT Department',
+      'Maintains the SMC website and supports online citizen services (Guest House Booking System, Online Property Tax Assessment platform handled by respective departments).',
+      'INFORMATION_ONLY',
+      ['https://www.siligurismc.in/it-department.php'],
+      [
+        svc('online-service-portal-assistance', {
+          name: 'Online SMC Service Portal Assistance',
+          slug: 'online-service-portal-assistance',
+          description: 'Information only. IT Cell supports online citizen services; it does not own the tax, guest-house or mutation process itself.',
+          mode: 'INFORMATION',
+          queueEnabled: false,
+          locationIds: ['head-office'],
+          apiServiceRef: 'online-service-portal-assistance',
+          sourceUrls: ['https://www.siligurismc.in/it-department.php'],
+          isDemoConfiguration: true,
+        }),
+      ],
+    ),
+
+    /* Q. Education and Culture — INFORMATION_ONLY by default */
+    dept(
+      'education-and-culture',
+      'education-and-culture',
+      'Education and Culture',
+      'Cultural programmes, Puroshree literary/drama awards, cultural activities, mid-day-meal programme work and other event-related responsibilities.',
+      'INFORMATION_ONLY',
+      ['https://www.siligurismc.in/education-and-culture.php'],
+      [],
+    ),
+
+    /* R. Sports Department — INFORMATION_ONLY by default */
+    dept(
+      'sports-department',
+      'sports-department',
+      'Sports Department',
+      'Sports-event information. No sports-registration counter or library counter is created by default.',
+      'INFORMATION_ONLY',
+      ['https://www.siligurismc.in/'],
+      [],
+    ),
+
+    /* Internal / staff — kept in directory, not citizen-queueable */
+    dept(
+      'accounts-department',
+      'accounts-department',
+      'Accounts Department',
+      'Accounting and treasury activities of SMC.',
+      'INTERNAL_OR_STAFF',
+      ['https://www.siligurismc.in/'],
+      [],
+    ),
+    dept(
+      'law-department',
+      'law-department',
+      'Law Department',
+      'Departmental legal records and legal/administrative matters. No general public queue service confirmed.',
+      'INTERNAL_OR_STAFF',
+      ['https://www.siligurismc.in/'],
+      [],
+    ),
+    dept(
+      'purchase-department',
+      'purchase-department',
+      'Purchase Department',
+      'Procurement/purchase section. Internal by default.',
+      'INTERNAL_OR_STAFF',
+      ['https://www.siligurismc.in/'],
+      [],
+    ),
+    dept(
+      'establishment',
+      'establishment',
+      'Establishment',
+      'Employee service records, salary, retirement/death benefits and staff-related administration.',
+      'INTERNAL_OR_STAFF',
+      ['https://www.siligurismc.in/'],
+      [],
+    ),
+    dept(
+      'vehicles-department',
+      'vehicles-department',
+      'Vehicles Department',
+      'Internal vehicle/transport administration unless a citizen service is verified.',
+      'INTERNAL_OR_STAFF',
+      ['https://www.siligurismc.in/'],
+      [],
+    ),
+    dept(
+      'commissioners-office',
+      'commissioners-office',
+      "Commissioner's Office",
+      'Official communications and administrative office. General reception/information only unless a service is confirmed.',
+      'INTERNAL_OR_STAFF',
+      ['https://www.siligurismc.in/'],
+      [],
+    ),
+  ];
+
+/* This prototype is scoped to the SMC Head Office only. Services routed solely
+   to boroughs or separate health facilities are intentionally omitted, and
+   any mixed-location service is exposed only for the Head Office here. */
+export const smcCatalog: { departments: SMCDepartment[]; locations: SMCOfficeLocation[] } = {
+  departments: sourceDepartments
+    .map((department) => ({
+      ...department,
+      citizenServices: department.citizenServices
+        .filter((service) => service.locationIds.includes('head-office'))
+        .map((service) => ({ ...service, locationIds: ['head-office'] })),
+    }))
+    .filter((department) => department.citizenServices.length > 0),
+  locations: demoLocations,
+};
